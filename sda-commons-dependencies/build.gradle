@@ -79,7 +79,7 @@ dependencies {
     }
 
     // overall testing dependencies
-    api 'org.awaitility:awaitility:4.3.0'
+    api 'org.awaitility:awaitility:4.4.0'
     //
     api 'org.junit-pioneer:junit-pioneer:2.3.0'
 
