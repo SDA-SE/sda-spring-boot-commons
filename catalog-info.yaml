@@ -4,7 +4,6 @@ metadata:
   name: sda-spring-boot-commons
   title: SDA Spring Boot Commons
   annotations:
-    sda.se/federation-scopes: public
     backstage.io/techdocs-ref: dir:.
   description: |
     The [sda-spring-boot-commons](https://github.com/SDA-SE/sda-spring-boot-commons) library
