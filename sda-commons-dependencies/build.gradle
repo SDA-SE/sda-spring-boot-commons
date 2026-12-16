@@ -33,7 +33,7 @@ ext {
   //
   jackson2Version = '2.23.1'
   //
-  openTelemetryVersion = '1.68.0'
+  openTelemetryVersion = '1.69.0'
 }
 
 dependencies {
