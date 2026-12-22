@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
       
       
 
@@ -645,6 +645,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-6-to-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate to v7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -905,7 +933,7 @@ you could have conflicts with other services using <code>default</code>.</strong
 
 
 <span class="na">spring.kafka.producer.key-serializer</span><span class="o">=</span><span class="s">org.apache.kafka.common.serialization.StringSerializer</span>
-<span class="na">spring.kafka.producer.value-serializer</span><span class="o">=</span><span class="s">org.springframework.kafka.support.serializer.JsonSerializer</span>
+<span class="na">spring.kafka.producer.value-serializer</span><span class="o">=</span><span class="s">org.springframework.kafka.support.serializer.JacksonJsonSerializer</span>
 </code></pre></div></td></tr></table></div>
 </details>
 <h2 id="consumer-configuration">Consumer configuration<a class="headerlink" href="#consumer-configuration" title="Permanent link">&para;</a></h2>
@@ -956,7 +984,7 @@ processed by the listener.</p>
 <span class="normal">7</span>
 <span class="normal">8</span>
 <span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@KafkaListener</span><span class="p">(</span>
-<span class="w">  </span><span class="n">topics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TestTopic"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">topics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestTopic&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="n">containerFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SdaKafkaListenerContainerFactory</span><span class="p">.</span><span class="na">RETRY_AND_LOG</span><span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">retryAndLog</span><span class="p">(</span><span class="nd">@Payload</span><span class="w"> </span><span class="nd">@Valid</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="c1">// doSomething</span>
@@ -994,7 +1022,7 @@ see <a href="https://docs.spring.io/spring-kafka/reference/kafka/annotation-erro
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DltConfiguration</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">  </span><span class="nd">@Autowired</span>
-<span class="w">  </span><span class="nd">@Qualifier</span><span class="p">(</span><span class="s">"kafkaByteArrayDltTemplate"</span><span class="p">)</span>
+<span class="w">  </span><span class="nd">@Qualifier</span><span class="p">(</span><span class="s">&quot;kafkaByteArrayDltTemplate&quot;</span><span class="p">)</span>
 <span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">KafkaTemplate</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">recoverTemplate</span><span class="p">;</span>
 
 <span class="w">  </span><span class="nd">@Autowired</span>
@@ -1032,7 +1060,7 @@ It will affect other configurations, we recommend to use a copy of the producer 
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Bean</span><span class="p">(</span><span class="s">"kafkaByteArrayDltTemplate"</span><span class="p">)</span><span class="w">  </span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Bean</span><span class="p">(</span><span class="s">&quot;kafkaByteArrayDltTemplate&quot;</span><span class="p">)</span><span class="w">  </span>
 <span class="kd">public</span><span class="w"> </span><span class="n">KafkaTemplate</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">kafkaByteArrayDltTemplate</span><span class="p">(</span><span class="n">ProducerFactory</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">producerFactory</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">commonProperties</span><span class="p">);</span>
@@ -1046,7 +1074,7 @@ It will affect other configurations, we recommend to use a copy of the producer 
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <p>You need to autowire the KafkaTemplate using a Qualifier.</p>
-<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Qualifier</span><span class="p">(</span><span class="s">"kafkaByteArrayDltTemplate"</span><span class="p">)</span><span class="w"> </span><span class="n">KafkaTemplate</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">recoverTemplate</span><span class="p">,</span>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Qualifier</span><span class="p">(</span><span class="s">&quot;kafkaByteArrayDltTemplate&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">KafkaTemplate</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">recoverTemplate</span><span class="p">,</span>
 </code></pre></div></td></tr></table></div>
 
 
@@ -1137,10 +1165,10 @@ It will affect other configurations, we recommend to use a copy of the producer 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../search/main.js"></script>
       

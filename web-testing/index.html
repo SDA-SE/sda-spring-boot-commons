@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
       
       
 
@@ -700,6 +700,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-6-to-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate to v7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -869,12 +897,12 @@ Boot Commons and propagated patterns of SDA SE.</p>
 <span class="normal">6</span>
 <span class="normal">7</span>
 <span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">dependencies</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">"org.sdase.commons.spring.boot:sda-commons-dependencies:$sdaSpringCommonsVersion"</span><span class="o">)</span>
-<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">"org.sdase.commons.spring.boot:sda-commons-bom:$sdaSpringCommonsVersion"</span><span class="o">)</span>
+<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">&quot;org.sdase.commons.spring.boot:sda-commons-dependencies:$sdaSpringCommonsVersion&quot;</span><span class="o">)</span>
+<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">&quot;org.sdase.commons.spring.boot:sda-commons-bom:$sdaSpringCommonsVersion&quot;</span><span class="o">)</span>
 
-<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="s1">'org.sdase.commons.spring.boot:sda-commons-starter-web'</span>
+<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="s1">&#39;org.sdase.commons.spring.boot:sda-commons-starter-web&#39;</span>
 
-<span class="w">  </span><span class="n">testImplementation</span><span class="w"> </span><span class="s1">'org.sdase.commons.spring.boot:sda-commons-web-testing'</span>
+<span class="w">  </span><span class="n">testImplementation</span><span class="w"> </span><span class="s1">&#39;org.sdase.commons.spring.boot:sda-commons-web-testing&#39;</span>
 <span class="o">}</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="management-port">Management Port<a class="headerlink" href="#management-port" title="Permanent link">&para;</a></h3>
@@ -985,7 +1013,7 @@ for disabling the security mechanism.</p>
 
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">RANDOM_PORT</span><span class="p">,</span>
-<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"management.server.port=0"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;management.server.port=0&quot;</span><span class="p">)</span>
 <span class="nd">@ContextConfiguration</span><span class="p">(</span><span class="n">initializers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">EnableSdaAuthMockInitializer</span><span class="p">.</span><span class="na">class</span><span class="p">})</span>
 <span class="kd">class</span> <span class="nc">AuthTest</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nd">@LocalServerPort</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="p">;</span>
@@ -999,7 +1027,7 @@ for disabling the security mechanism.</p>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldRejectRequest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">authMock</span><span class="p">.</span><span class="na">authorizeRequest</span><span class="p">().</span><span class="na">withHttpMethod</span><span class="p">(</span><span class="n">HttpMethod</span><span class="p">.</span><span class="na">GET</span><span class="p">).</span><span class="na">withPath</span><span class="p">(</span><span class="s">"/cars"</span><span class="p">).</span><span class="na">deny</span><span class="p">();</span>
+<span class="w">    </span><span class="n">authMock</span><span class="p">.</span><span class="na">authorizeRequest</span><span class="p">().</span><span class="na">withHttpMethod</span><span class="p">(</span><span class="n">HttpMethod</span><span class="p">.</span><span class="na">GET</span><span class="p">).</span><span class="na">withPath</span><span class="p">(</span><span class="s">&quot;/cars&quot;</span><span class="p">).</span><span class="na">deny</span><span class="p">();</span>
 
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="n">authMock</span><span class="p">.</span><span class="na">authentication</span><span class="p">().</span><span class="na">authenticatedClient</span><span class="p">().</span><span class="na">getForEntity</span><span class="p">(</span><span class="n">carsApiUrl</span><span class="p">(),</span><span class="w"> </span><span class="n">Cars</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
@@ -1012,13 +1040,13 @@ for disabling the security mechanism.</p>
 <span class="w">    </span><span class="n">authMock</span>
 <span class="w">        </span><span class="p">.</span><span class="na">authorizeRequest</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">withHttpMethod</span><span class="p">(</span><span class="n">HttpMethod</span><span class="p">.</span><span class="na">GET</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="na">withPath</span><span class="p">(</span><span class="s">"/cars"</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="na">allowWithConstraint</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"drivers"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"driver-123"</span><span class="p">)));</span>
+<span class="w">        </span><span class="p">.</span><span class="na">withPath</span><span class="p">(</span><span class="s">&quot;/cars&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">allowWithConstraint</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;drivers&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;driver-123&quot;</span><span class="p">)));</span>
 
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="n">authMock</span>
 <span class="w">            </span><span class="p">.</span><span class="na">authentication</span><span class="p">()</span>
-<span class="w">            </span><span class="p">.</span><span class="na">withSubject</span><span class="p">(</span><span class="s">"driver-123"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">withSubject</span><span class="p">(</span><span class="s">&quot;driver-123&quot;</span><span class="p">)</span>
 <span class="w">            </span><span class="p">.</span><span class="na">authenticatedClient</span><span class="p">()</span>
 <span class="w">            </span><span class="p">.</span><span class="na">getForEntity</span><span class="p">(</span><span class="n">carsApiUrl</span><span class="p">(),</span><span class="w"> </span><span class="n">Cars</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
 
@@ -1026,7 +1054,7 @@ for disabling the security mechanism.</p>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">carsApiUrl</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"http://localhost:%s/api/cars"</span><span class="p">.</span><span class="na">formatted</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;http://localhost:%s/api/cars&quot;</span><span class="p">.</span><span class="na">formatted</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -1063,21 +1091,25 @@ for disabling the security mechanism.</p>
 <span class="normal">28</span>
 <span class="normal">29</span>
 <span class="normal">30</span>
-<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import static</span><span class="w"> </span><span class="nn">org.assertj.core.api.Assertions.assertThat</span><span class="p">;</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import static</span><span class="w"> </span><span class="nn">org.assertj.core.api.Assertions.assertThat</span><span class="p">;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.sdase.commons.spring.boot.web.testing.auth.DisableSdaAuthInitializer</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Autowired</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.resttestclient.TestRestTemplate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.context.SpringBootTest</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.web.client.TestRestTemplate</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.web.server.LocalServerPort</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.http.HttpStatus</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.test.context.ContextConfiguration</span><span class="p">;</span>
 
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">RANDOM_PORT</span><span class="p">,</span>
-<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"management.server.port=0"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;management.server.port=0&quot;</span><span class="p">)</span>
 <span class="nd">@ContextConfiguration</span><span class="p">(</span><span class="n">initializers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">DisableSdaAuthInitializer</span><span class="p">.</span><span class="na">class</span><span class="p">})</span>
+<span class="nd">@AutoConfigureTestRestTemplate</span>
 <span class="kd">class</span> <span class="nc">DisabledAuthTest</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nd">@LocalServerPort</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="p">;</span>
 
@@ -1091,7 +1123,7 @@ for disabling the security mechanism.</p>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">carsApiUrl</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"http://localhost:%s/api/cars"</span><span class="p">.</span><span class="na">formatted</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;http://localhost:%s/api/cars&quot;</span><span class="p">.</span><span class="na">formatted</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -1153,8 +1185,8 @@ In such cases the constraints model can be mocked.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.sdase.commons.spring.boot.web.app.constraints.test.SomeController</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.sdase.commons.spring.boot.web.app.constraints.test.SomeService</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Autowired</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.context.SpringBootTest</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.test.context.bean.override.mockito.MockitoBean</span><span class="p">;</span>
 
 <span class="nd">@SpringBootTest</span><span class="p">(</span><span class="n">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SomeController</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">MOCK</span><span class="p">)</span>
@@ -1242,7 +1274,7 @@ In such cases the constraints model can be mocked.</p>
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">App</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">RANDOM_PORT</span><span class="p">,</span>
-<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"management.server.port=0"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;management.server.port=0&quot;</span><span class="p">)</span>
 <span class="nd">@ContextConfiguration</span><span class="p">(</span><span class="n">initializers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">EnableSdaAuthMockInitializer</span><span class="p">.</span><span class="na">class</span><span class="p">})</span>
 <span class="kd">class</span> <span class="nc">SomeControllerIntegrationTest</span><span class="w"> </span><span class="p">{</span>
 
@@ -1252,22 +1284,22 @@ In such cases the constraints model can be mocked.</p>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldBeAdmin</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">authMock</span><span class="p">.</span><span class="na">authorizeAnyRequest</span><span class="p">().</span><span class="na">allowWithConstraint</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"admin"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">));</span>
+<span class="w">    </span><span class="n">authMock</span><span class="p">.</span><span class="na">authorizeAnyRequest</span><span class="p">().</span><span class="na">allowWithConstraint</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;admin&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">));</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="n">authMock</span><span class="p">.</span><span class="na">authentication</span><span class="p">().</span><span class="na">authenticatedClient</span><span class="p">().</span><span class="na">getForEntity</span><span class="p">(</span><span class="n">serviceUrl</span><span class="p">(),</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
-<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actual</span><span class="p">.</span><span class="na">getBody</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"admin"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actual</span><span class="p">.</span><span class="na">getBody</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;admin&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldBeUser</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">authMock</span><span class="p">.</span><span class="na">authorizeAnyRequest</span><span class="p">().</span><span class="na">allowWithConstraint</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"admin"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">));</span>
+<span class="w">    </span><span class="n">authMock</span><span class="p">.</span><span class="na">authorizeAnyRequest</span><span class="p">().</span><span class="na">allowWithConstraint</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;admin&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">));</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="n">authMock</span><span class="p">.</span><span class="na">authentication</span><span class="p">().</span><span class="na">authenticatedClient</span><span class="p">().</span><span class="na">getForEntity</span><span class="p">(</span><span class="n">serviceUrl</span><span class="p">(),</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
-<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actual</span><span class="p">.</span><span class="na">getBody</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"user"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actual</span><span class="p">.</span><span class="na">getBody</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;user&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">serviceUrl</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"http://localhost:%s/api/me/category"</span><span class="p">.</span><span class="na">formatted</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;http://localhost:%s/api/me/category&quot;</span><span class="p">.</span><span class="na">formatted</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -1339,7 +1371,7 @@ In such cases the constraints model can be mocked.</p>
 <span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">someService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">someService</span><span class="p">;</span>
 <span class="w">  </span><span class="p">}</span>
 
-<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/me/category"</span><span class="p">)</span>
+<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&quot;/me/category&quot;</span><span class="p">)</span>
 <span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getUserCategory</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">constraints</span><span class="p">.</span><span class="na">isAdmin</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">someService</span><span class="p">.</span><span class="na">doAsAdmin</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">someService</span><span class="p">.</span><span class="na">doAsUser</span><span class="p">();</span>
 <span class="w">  </span><span class="p">}</span>
@@ -1388,21 +1420,25 @@ documentation is up-to-date and updates it when run locally.</p>
 <span class="normal">30</span>
 <span class="normal">31</span>
 <span class="normal">32</span>
-<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Paths</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.sdase.commons.spring.boot.web.testing.GoldenFileAssertions</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Autowired</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.resttestclient.TestRestTemplate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.context.SpringBootTest</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.web.client.TestRestTemplate</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.web.server.LocalServerPort</span><span class="p">;</span>
 
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">RANDOM_PORT</span><span class="p">,</span>
 <span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="s">"springdoc.packagesToScan=org.sdase.commons.spring.boot.web.app.example"</span><span class="p">,</span>
-<span class="w">      </span><span class="s">"management.server.port=0"</span>
+<span class="w">      </span><span class="s">&quot;springdoc.packagesToScan=org.sdase.commons.spring.boot.web.app.example&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s">&quot;management.server.port=0&quot;</span>
 <span class="w">    </span><span class="p">})</span>
+<span class="nd">@AutoConfigureTestRestTemplate</span>
 <span class="kd">class</span> <span class="nc">OpenApiDocumentationTest</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">  </span><span class="nd">@LocalServerPort</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="p">;</span>
@@ -1413,9 +1449,9 @@ documentation is up-to-date and updates it when run locally.</p>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldHaveSameOpenApiInRepository</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">expectedOpenApi</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="n">client</span><span class="p">.</span><span class="na">getForObject</span><span class="p">(</span>
-<span class="w">            </span><span class="n">String</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"http://localhost:%s/api/openapi.yaml"</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">),</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+<span class="w">            </span><span class="n">String</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">&quot;http://localhost:%s/api/openapi.yaml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">),</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
 
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">actualOpenApiInRepository</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paths</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"openapi.yaml"</span><span class="p">).</span><span class="na">toAbsolutePath</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">actualOpenApiInRepository</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paths</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;openapi.yaml&quot;</span><span class="p">).</span><span class="na">toAbsolutePath</span><span class="p">();</span>
 
 <span class="w">    </span><span class="n">GoldenFileAssertions</span><span class="p">.</span><span class="na">assertThat</span><span class="p">(</span><span class="n">actualOpenApiInRepository</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">hasYamlContentAndUpdateGolden</span><span class="p">(</span><span class="n">expectedOpenApi</span><span class="p">);</span>
@@ -1549,7 +1585,7 @@ database framework, asserting with a bare <code>MongoClient</code> removes influ
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.sdase.commons.spring.boot.mongodb.test.TestEntity</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.sdase.commons.spring.boot.mongodb.test.TestEntityRepository</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Autowired</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.autoconfigure.mongo.MongoConnectionDetails</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.mongodb.autoconfigure.MongoConnectionDetails</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.context.SpringBootTest</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.test.context.SpringBootTest.WebEnvironment</span><span class="p">;</span>
 
@@ -1564,66 +1600,66 @@ database framework, asserting with a bare <code>MongoClient</code> removes influ
 <span class="w">  </span><span class="nd">@AfterEach</span>
 <span class="w">  </span><span class="nd">@BeforeEach</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">cleanDatabase</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">getDb</span><span class="p">().</span><span class="na">getCollection</span><span class="p">(</span><span class="s">"testEntity"</span><span class="p">).</span><span class="na">drop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">getDb</span><span class="p">().</span><span class="na">getCollection</span><span class="p">(</span><span class="s">&quot;testEntity&quot;</span><span class="p">).</span><span class="na">drop</span><span class="p">();</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldSaveToDatabase</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">testEntityRepository</span><span class="p">.</span><span class="na">save</span><span class="p">(</span>
 <span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">TestEntity</span><span class="p">()</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setId</span><span class="p">(</span><span class="s">"id_1"</span><span class="p">)</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setUniqueKey</span><span class="p">(</span><span class="s">"unique-1"</span><span class="p">)</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setZonedDateTime</span><span class="p">(</span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2021-02-21T17:22:53+01:00[Europe/Paris]"</span><span class="p">)));</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setId</span><span class="p">(</span><span class="s">&quot;id_1&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setUniqueKey</span><span class="p">(</span><span class="s">&quot;unique-1&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setZonedDateTime</span><span class="p">(</span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">&quot;2021-02-21T17:22:53+01:00[Europe/Paris]&quot;</span><span class="p">)));</span>
 
-<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">getDb</span><span class="p">().</span><span class="na">getCollection</span><span class="p">(</span><span class="s">"testEntity"</span><span class="p">).</span><span class="na">countDocuments</span><span class="p">()).</span><span class="na">isOne</span><span class="p">();</span>
-<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">getDb</span><span class="p">().</span><span class="na">getCollection</span><span class="p">(</span><span class="s">"testEntity"</span><span class="p">).</span><span class="na">find</span><span class="p">().</span><span class="na">first</span><span class="p">())</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">getDb</span><span class="p">().</span><span class="na">getCollection</span><span class="p">(</span><span class="s">&quot;testEntity&quot;</span><span class="p">).</span><span class="na">countDocuments</span><span class="p">()).</span><span class="na">isOne</span><span class="p">();</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">getDb</span><span class="p">().</span><span class="na">getCollection</span><span class="p">(</span><span class="s">&quot;testEntity&quot;</span><span class="p">).</span><span class="na">find</span><span class="p">().</span><span class="na">first</span><span class="p">())</span>
 <span class="w">        </span><span class="p">.</span><span class="na">isEqualTo</span><span class="p">(</span>
 <span class="w">            </span><span class="n">Document</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span>
-<span class="w">                </span><span class="s">"""</span>
+<span class="w">                </span><span class="s">&quot;&quot;&quot;</span>
 <span class="s">                {</span>
-<span class="s">                  "_class": "org.sdase.commons.spring.boot.mongodb.test.TestEntity",</span>
-<span class="s">                  "_id": "id_1",</span>
-<span class="s">                  "uniqueKey": "unique-1",</span>
-<span class="s">                  "zonedDateTime": {"$date": "2021-02-21T16:22:53Z"}</span>
+<span class="s">                  &quot;_class&quot;: &quot;org.sdase.commons.spring.boot.mongodb.test.TestEntity&quot;,</span>
+<span class="s">                  &quot;_id&quot;: &quot;id_1&quot;,</span>
+<span class="s">                  &quot;uniqueKey&quot;: &quot;unique-1&quot;,</span>
+<span class="s">                  &quot;zonedDateTime&quot;: {&quot;$date&quot;: &quot;2021-02-21T16:22:53Z&quot;}</span>
 <span class="s">                }</span>
-<span class="s">                """</span><span class="p">));</span>
+<span class="s">                &quot;&quot;&quot;</span><span class="p">));</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldFindInDatabase</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">getDb</span><span class="p">()</span>
-<span class="w">        </span><span class="p">.</span><span class="na">getCollection</span><span class="p">(</span><span class="s">"testEntity"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">getCollection</span><span class="p">(</span><span class="s">&quot;testEntity&quot;</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">insertOne</span><span class="p">(</span>
 <span class="w">            </span><span class="n">Document</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span>
-<span class="w">                </span><span class="s">"""</span>
+<span class="w">                </span><span class="s">&quot;&quot;&quot;</span>
 <span class="s">                {</span>
-<span class="s">                  "_class": "org.sdase.commons.spring.boot.mongodb.test.TestEntity",</span>
-<span class="s">                  "_id": "id_2",</span>
-<span class="s">                  "uniqueKey": "unique-2",</span>
-<span class="s">                  "zonedDateTime": {"$date": "2021-02-21T17:21:53Z"}</span>
+<span class="s">                  &quot;_class&quot;: &quot;org.sdase.commons.spring.boot.mongodb.test.TestEntity&quot;,</span>
+<span class="s">                  &quot;_id&quot;: &quot;id_2&quot;,</span>
+<span class="s">                  &quot;uniqueKey&quot;: &quot;unique-2&quot;,</span>
+<span class="s">                  &quot;zonedDateTime&quot;: {&quot;$date&quot;: &quot;2021-02-21T17:21:53Z&quot;}</span>
 <span class="s">                }</span>
-<span class="s">                """</span><span class="p">));</span>
-<span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">TestEntity</span><span class="o">&gt;</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">testEntityRepository</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="s">"id_2"</span><span class="p">);</span>
+<span class="s">                &quot;&quot;&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">TestEntity</span><span class="o">&gt;</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">testEntityRepository</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="s">&quot;id_2&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actual</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">isPresent</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">get</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">extracting</span><span class="p">(</span><span class="n">TestEntity</span><span class="p">::</span><span class="n">getId</span><span class="p">,</span><span class="w"> </span><span class="n">TestEntity</span><span class="p">::</span><span class="n">getUniqueKey</span><span class="p">,</span><span class="w"> </span><span class="n">TestEntity</span><span class="p">::</span><span class="n">getZonedDateTime</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="na">containsExactly</span><span class="p">(</span><span class="s">"id_2"</span><span class="p">,</span><span class="w"> </span><span class="s">"unique-2"</span><span class="p">,</span><span class="w"> </span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2021-02-21T17:21:53Z"</span><span class="p">));</span>
+<span class="w">        </span><span class="p">.</span><span class="na">containsExactly</span><span class="p">(</span><span class="s">&quot;id_2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;unique-2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">&quot;2021-02-21T17:21:53Z&quot;</span><span class="p">));</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldSaveAndFindInDatabase</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">testEntityRepository</span><span class="p">.</span><span class="na">save</span><span class="p">(</span>
 <span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">TestEntity</span><span class="p">()</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setId</span><span class="p">(</span><span class="s">"id_3"</span><span class="p">)</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setUniqueKey</span><span class="p">(</span><span class="s">"unique-3"</span><span class="p">)</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setZonedDateTime</span><span class="p">(</span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2021-02-21T17:22:53+01:00[Europe/Paris]"</span><span class="p">)));</span>
-<span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">TestEntity</span><span class="o">&gt;</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">testEntityRepository</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="s">"id_3"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setId</span><span class="p">(</span><span class="s">&quot;id_3&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setUniqueKey</span><span class="p">(</span><span class="s">&quot;unique-3&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setZonedDateTime</span><span class="p">(</span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">&quot;2021-02-21T17:22:53+01:00[Europe/Paris]&quot;</span><span class="p">)));</span>
+<span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">TestEntity</span><span class="o">&gt;</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">testEntityRepository</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="s">&quot;id_3&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actual</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">isPresent</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">get</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">extracting</span><span class="p">(</span><span class="n">TestEntity</span><span class="p">::</span><span class="n">getId</span><span class="p">,</span><span class="w"> </span><span class="n">TestEntity</span><span class="p">::</span><span class="n">getUniqueKey</span><span class="p">,</span><span class="w"> </span><span class="n">TestEntity</span><span class="p">::</span><span class="n">getZonedDateTime</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="na">containsExactly</span><span class="p">(</span><span class="s">"id_3"</span><span class="p">,</span><span class="w"> </span><span class="s">"unique-3"</span><span class="p">,</span><span class="w"> </span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2021-02-21T16:22:53Z"</span><span class="p">));</span>
+<span class="w">        </span><span class="p">.</span><span class="na">containsExactly</span><span class="p">(</span><span class="s">&quot;id_3&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;unique-3&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ZonedDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">&quot;2021-02-21T16:22:53Z&quot;</span><span class="p">));</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="n">MongoDatabase</span><span class="w"> </span><span class="nf">getDb</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -1632,6 +1668,124 @@ database framework, asserting with a bare <code>MongoClient</code> removes influ
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 </details>
+<p>Since version 7, the embedded MongoDB instance used for testing has been observed to exhibit
+increased memory consumption, which may lead to slower test execution, higher resource usage, or
+even out-of-memory errors in environments with limited resources.</p>
+<p>This is typically due to each test case starting its own isolated MongoDB instance, which increases
+memory overhead and degrades performance.</p>
+<p>To mitigate this issue, it is possible to use a shared embedded MongoDB instance that runs once for
+all integration tests in your suite. This approach significantly reduces memory overhead and
+improves test execution speed.</p>
+<details class="example">
+<summary>Shared Embedded MongoDB for Integration Tests</summary>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">de.flapdoodle.embed.mongo.config.Net</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.flapdoodle.embed.mongo.distribution.Version</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.flapdoodle.embed.mongo.transitions.Mongod</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.flapdoodle.embed.mongo.transitions.RunningMongodProcess</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.flapdoodle.reverse.TransitionWalker</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.flapdoodle.reverse.transitions.Start</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.atomic.AtomicBoolean</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.extension.BeforeAllCallback</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.extension.ExtensionContext</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.slf4j.Logger</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.slf4j.LoggerFactory</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SharedMongoExtension</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">BeforeAllCallback</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Logger</span><span class="w"> </span><span class="n">LOGGER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LoggerFactory</span><span class="p">.</span><span class="na">getLogger</span><span class="p">(</span><span class="n">SharedMongoExtension</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">TransitionWalker</span><span class="p">.</span><span class="na">ReachedState</span><span class="o">&lt;</span><span class="n">RunningMongodProcess</span><span class="o">&gt;</span><span class="w"> </span><span class="n">running</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AtomicBoolean</span><span class="w"> </span><span class="n">started</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AtomicBoolean</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">mutex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span>
+
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">stop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">running</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">running</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nd">@Override</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">beforeAll</span><span class="p">(</span><span class="n">ExtensionContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">mutex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">started</span><span class="p">.</span><span class="na">compareAndSet</span><span class="p">(</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">de</span><span class="p">.</span><span class="na">flapdoodle</span><span class="p">.</span><span class="na">net</span><span class="p">.</span><span class="na">Net</span><span class="p">.</span><span class="na">freeServerPort</span><span class="p">();</span>
+<span class="w">          </span><span class="n">Mongod</span><span class="w"> </span><span class="n">mongod</span><span class="w"> </span><span class="o">=</span>
+<span class="w">              </span><span class="n">Mongod</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+<span class="w">                  </span><span class="p">.</span><span class="na">net</span><span class="p">(</span><span class="n">Start</span><span class="p">.</span><span class="na">to</span><span class="p">(</span><span class="n">Net</span><span class="p">.</span><span class="na">class</span><span class="p">).</span><span class="na">initializedWith</span><span class="p">(</span><span class="n">Net</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;127.0.0.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)))</span>
+<span class="w">                  </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="w">          </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mongod</span><span class="p">.</span><span class="na">start</span><span class="p">(</span><span class="n">Version</span><span class="p">.</span><span class="na">Main</span><span class="p">.</span><span class="na">V8_0</span><span class="p">);</span>
+<span class="w">          </span><span class="n">LOGGER</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">&quot;Started embedded MongodDB on Port {}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">);</span>
+<span class="w">          </span><span class="n">System</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="s">&quot;spring.mongodb.uri&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;mongodb://127.0.0.1:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/testdb&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">&quot;Could not start embedded MongoDB&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</details>
+<p>To use this extension it is necessary to register it in the test class with:</p>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@ExtendWith</span><span class="p">(</span><span class="n">SharedMongoExtension</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyIntegrationTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Your tests will now share the same MongoDB instance</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>To prevent Spring from starting its own embedded MongoDB instance, add the following to the
+application.properties or as a JVM argument:</p>
+<div class="language-properties highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">spring.autoconfigure.exclude</span><span class="o">=</span><span class="s">de.flapdoodle.embed.mongo.spring.autoconfigure.EmbeddedMongoAutoConfiguration</span>
+</code></pre></div></td></tr></table></div>
 <h2 id="kafka">Kafka<a class="headerlink" href="#kafka" title="Permanent link">&para;</a></h2>
 <p>It is recommended to test with an embedded Kafka using the Spring Boot module
 <code>org.springframework.kafka:spring-kafka-test</code> and the SDA Spring Boot Commons testing module.
@@ -1694,7 +1848,7 @@ The version is managed by the library as described <a href="#dependencies">above
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KafkaTestApp</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">MOCK</span><span class="p">,</span>
-<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"management.server.port=0"</span><span class="p">})</span>
+<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;management.server.port=0&quot;</span><span class="p">})</span>
 <span class="nd">@EmbeddedKafka</span>
 <span class="kd">class</span> <span class="nc">KafkaConsumerIntegrationTest</span><span class="w"> </span><span class="p">{</span>
 
@@ -1702,13 +1856,13 @@ The version is managed by the library as described <a href="#dependencies">above
 
 <span class="w">  </span><span class="nd">@MockitoSpyBean</span><span class="w"> </span><span class="n">SomeService</span><span class="w"> </span><span class="n">someService</span><span class="p">;</span>
 
-<span class="w">  </span><span class="nd">@Value</span><span class="p">(</span><span class="s">"${app.kafka.consumer.topic}"</span><span class="p">)</span><span class="w"> </span><span class="c1">// same as configured for the consumer</span>
+<span class="w">  </span><span class="nd">@Value</span><span class="p">(</span><span class="s">&quot;${app.kafka.consumer.topic}&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">// same as configured for the consumer</span>
 <span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">topic</span><span class="p">;</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldDoSomethingWithMessage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">givenMessageKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"some-key"</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenMessageValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"property"</span><span class="p">,</span><span class="w"> </span><span class="s">"value"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">givenMessageKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;some-key&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenMessageValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;property&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">kafkaTemplate</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">topic</span><span class="p">,</span><span class="w"> </span><span class="n">givenMessageKey</span><span class="p">,</span><span class="w"> </span><span class="n">givenMessageValue</span><span class="p">);</span>
 
@@ -1786,8 +1940,7 @@ The version is managed by the library as described <a href="#dependencies">above
 <span class="normal">63</span>
 <span class="normal">64</span>
 <span class="normal">65</span>
-<span class="normal">66</span>
-<span class="normal">67</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import static</span><span class="w"> </span><span class="nn">org.assertj.core.api.Assertions.assertThat</span><span class="p">;</span>
+<span class="normal">66</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import static</span><span class="w"> </span><span class="nn">org.assertj.core.api.Assertions.assertThat</span><span class="p">;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.time.Duration</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Set</span><span class="p">;</span>
@@ -1811,7 +1964,7 @@ The version is managed by the library as described <a href="#dependencies">above
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KafkaTestApp</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">MOCK</span><span class="p">,</span>
-<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"management.server.port=0"</span><span class="p">})</span>
+<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;management.server.port=0&quot;</span><span class="p">})</span>
 <span class="nd">@EmbeddedKafka</span>
 <span class="kd">class</span> <span class="nc">KafkaProducerIntegrationTest</span><span class="w"> </span><span class="p">{</span>
 
@@ -1819,12 +1972,12 @@ The version is managed by the library as described <a href="#dependencies">above
 
 <span class="w">  </span><span class="nd">@Autowired</span><span class="w"> </span><span class="n">KafkaTestProducer</span><span class="w"> </span><span class="n">kafkaTestProducer</span><span class="p">;</span>
 
-<span class="w">  </span><span class="nd">@Value</span><span class="p">(</span><span class="s">"${app.kafka.producer.topic}"</span><span class="p">)</span><span class="w"> </span><span class="c1">// as defined for the producer</span>
+<span class="w">  </span><span class="nd">@Value</span><span class="p">(</span><span class="s">&quot;${app.kafka.producer.topic}&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">// as defined for the producer</span>
 <span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">topic</span><span class="p">;</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldProduceMessage</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">ExecutionException</span><span class="p">,</span><span class="w"> </span><span class="n">InterruptedException</span><span class="p">,</span><span class="w"> </span><span class="n">TimeoutException</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">KafkaTestModel</span><span class="w"> </span><span class="n">given</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">KafkaTestModel</span><span class="p">().</span><span class="na">setCheckInt</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="na">setCheckString</span><span class="p">(</span><span class="s">"Hello World!"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">KafkaTestModel</span><span class="w"> </span><span class="n">given</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">KafkaTestModel</span><span class="p">().</span><span class="na">setCheckInt</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="na">setCheckString</span><span class="p">(</span><span class="s">&quot;Hello World!&quot;</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">kafkaTestProducer</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">given</span><span class="p">);</span>
 
@@ -1834,7 +1987,7 @@ The version is managed by the library as described <a href="#dependencies">above
 <span class="w">        </span><span class="p">.</span><span class="na">first</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">extracting</span><span class="p">(</span><span class="n">ConsumerRecord</span><span class="p">::</span><span class="n">value</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">asString</span><span class="p">()</span>
-<span class="w">        </span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"Hello World!"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">&quot;Hello World!&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="n">ConsumerRecords</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">consumeRecords</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">topic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1846,8 +1999,7 @@ The version is managed by the library as described <a href="#dependencies">above
 <span class="w">  </span><span class="n">KafkaConsumer</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">createTestConsumer</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">topic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">KafkaConsumer</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">consumer</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">KafkaConsumer</span><span class="o">&lt;&gt;</span><span class="p">(</span>
-<span class="w">            </span><span class="n">KafkaTestUtils</span><span class="p">.</span><span class="na">consumerProps</span><span class="p">(</span>
-<span class="w">                </span><span class="n">kafkaEmbedded</span><span class="p">.</span><span class="na">getBrokersAsString</span><span class="p">(),</span><span class="w"> </span><span class="s">"test-consumer"</span><span class="p">,</span><span class="w"> </span><span class="s">"true"</span><span class="p">),</span>
+<span class="w">            </span><span class="n">KafkaTestUtils</span><span class="p">.</span><span class="na">consumerProps</span><span class="p">(</span><span class="n">kafkaEmbedded</span><span class="p">.</span><span class="na">getBrokersAsString</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;test-consumer&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
 <span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">StringDeserializer</span><span class="p">(),</span>
 <span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">StringDeserializer</span><span class="p">());</span>
 <span class="w">    </span><span class="n">consumer</span><span class="p">.</span><span class="na">subscribe</span><span class="p">(</span><span class="n">Set</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">topic</span><span class="p">));</span>
@@ -1856,6 +2008,31 @@ The version is managed by the library as described <a href="#dependencies">above
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 </details>
+<p>Since version 7, performance issues with the embedded Kafka for testing have been observed. This is typically due to each test case starting its own isolated Kafka instance, which increases memory overhead and degrades performance.</p>
+<p>To mitigate this issue, it is possible to configure a shared embedded Kafka broker that runs once for the entire test suite. This approach significantly reduces memory overhead and improves test execution speed.</p>
+<p>To achieve this:</p>
+<ol>
+<li>Remove the @EmbeddedKafka annotation from the test classes if necessary, as it will now be replaced by Gradle configuration.</li>
+<li>Configure the embedded Kafka broker via build.gradle, using system properties to control its behavior.</li>
+</ol>
+<p>Update the test block in the build.gradle with the following system properties to enable a shared embedded Kafka broker:</p>
+<p><div class="language-groovy highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">test</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">systemProperty</span><span class="o">(</span><span class="s2">&quot;spring.kafka.global.embedded.enabled&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="o">)</span>
+<span class="w">    </span><span class="n">systemProperty</span><span class="o">(</span><span class="s2">&quot;spring.kafka.embedded.ports&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="o">)</span><span class="w"> </span><span class="c1">// Use a single random port</span>
+<span class="w">    </span><span class="n">systemProperty</span><span class="o">(</span><span class="s2">&quot;spring.kafka.embedded.partitions&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></td></tr></table></div>
+While this setup improves performance, direct access to the EmbeddedKafkaBroker class is lost, which provides useful features like:</p>
+<ul>
+<li>Direct control over broker behavior</li>
+<li>Debugging capabilities (e.g., inspecting logs, topics)</li>
+<li>The ability to reset partitions or clear data between tests</li>
+</ul>
+<p>This means that advanced configuration and debugging must be managed outside the EmbeddedKafkaBroker class, which can pose a limitation for complex test scenarios.</p>
 <h2 id="s3">S3<a class="headerlink" href="#s3" title="Permanent link">&para;</a></h2>
 <p><code>sda-commons-web-testing</code> provides the annotation <code>S3Test</code> to start a local S3 mock with
 <a href="https://github.com/Robothy/local-s3">Robothy local-s3</a> and configure Spring Boot as needed for
@@ -1935,15 +2112,15 @@ The versions are managed by the library as described <a href="#dependencies">abo
 <span class="nd">@S3Test</span>
 <span class="nd">@SpringBootTest</span><span class="p">(</span>
 <span class="w">    </span><span class="n">webEnvironment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpringBootTest</span><span class="p">.</span><span class="na">WebEnvironment</span><span class="p">.</span><span class="na">MOCK</span><span class="p">,</span>
-<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"management.server.port=0"</span><span class="p">})</span>
+<span class="w">    </span><span class="n">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;management.server.port=0&quot;</span><span class="p">})</span>
 <span class="kd">class</span> <span class="nc">S3FileRepositoryIntegrationTest</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">  </span><span class="nd">@Autowired</span><span class="w"> </span><span class="n">S3FileRepository</span><span class="w"> </span><span class="n">s3FileRepository</span><span class="p">;</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldUploadTextFile</span><span class="p">(</span><span class="n">S3Client</span><span class="w"> </span><span class="n">s3Client</span><span class="p">,</span><span class="w"> </span><span class="n">LocalS3Configuration</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"test-file.txt"</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hello World!"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;test-file.txt&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello World!&quot;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="n">s3FileRepository</span><span class="p">.</span><span class="na">uploadTextFile</span><span class="p">(</span><span class="n">givenKey</span><span class="p">,</span><span class="w"> </span><span class="n">givenText</span><span class="p">);</span>
 
@@ -1952,23 +2129,23 @@ The versions are managed by the library as described <a href="#dependencies">abo
 <span class="w">        </span><span class="p">.</span><span class="na">hasSize</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">first</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="na">extracting</span><span class="p">(</span><span class="n">S3Object</span><span class="p">::</span><span class="n">key</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"test-file.txt"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;test-file.txt&quot;</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="na">extracting</span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s3Client</span><span class="p">.</span><span class="na">getObject</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">bucket</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="na">bucketName</span><span class="p">()).</span><span class="na">key</span><span class="p">(</span><span class="n">k</span><span class="p">)))</span>
 <span class="w">        </span><span class="p">.</span><span class="na">asInstanceOf</span><span class="p">(</span><span class="n">INPUT_STREAM</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="na">hasContent</span><span class="p">(</span><span class="s">"Hello World!"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">.</span><span class="na">hasContent</span><span class="p">(</span><span class="s">&quot;Hello World!&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="nd">@Test</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">shouldDownloadTextFile</span><span class="p">(</span><span class="n">S3Client</span><span class="w"> </span><span class="n">s3Client</span><span class="p">,</span><span class="w"> </span><span class="n">LocalS3Configuration</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"existing-test-file.txt"</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hello World!"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;existing-test-file.txt&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">givenText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello World!&quot;</span><span class="p">;</span>
 <span class="w">    </span><span class="n">s3Client</span><span class="p">.</span><span class="na">putObject</span><span class="p">(</span>
 <span class="w">        </span><span class="n">o</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">bucket</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="na">bucketName</span><span class="p">()).</span><span class="na">key</span><span class="p">(</span><span class="n">givenKey</span><span class="p">),</span>
 <span class="w">        </span><span class="n">RequestBody</span><span class="p">.</span><span class="na">fromBytes</span><span class="p">(</span><span class="n">givenText</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">)));</span>
 
 <span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">actualText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s3FileRepository</span><span class="p">.</span><span class="na">downloadText</span><span class="p">(</span><span class="n">givenKey</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actualText</span><span class="p">).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"Hello World!"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">actualText</span><span class="p">).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;Hello World!&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -2068,10 +2245,10 @@ method parameter to interact with the S3 mock or set up the tested services.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../search/main.js"></script>
       
