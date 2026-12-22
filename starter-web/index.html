@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -956,34 +956,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../migration-6-to-7/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Migrate to v7
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1516,18 +1488,18 @@ core concepts.</p>
 <td><code>ENABLE_JSON_LOGGING</code></td>
 </tr>
 <tr>
-<td><code>management.opentelemetry.tracing.export.otlp.endpoint</code> <em>string</em></td>
+<td><code>management.otlp.tracing.endpoint</code> <em>string</em></td>
 <td>Base url to OTLP Collector instance. It applies for http or gRPC, if enabled</td>
 <td><code>http://grafana-agent-traces.monitoring:4317</code></td>
 <td><code>"http://localhost:4318"</code></td>
-<td><code>MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT</code></td>
+<td><code>MANAGEMENT_OTLP_TRACING_ENDPOINT</code></td>
 </tr>
 <tr>
-<td><code>management.tracing.export.enabled</code> <em>boolean</em></td>
-<td>If tracing should be unit-tested, it is important to have the annotation <code>@AutoConfigureTracing</code>  on your test class to enable tracing.</td>
+<td><code>management.tracing.enabled</code> <em>boolean</em></td>
+<td>If tracing should be unit-tested, it is important to have the annotation <code>@AutoConfigureObservability</code> on your test class to enable tracing.</td>
 <td><code>true</code> (<code>false</code> in test contexts)</td>
 <td><code>false</code></td>
-<td><code>MANAGEMENT_TRACING_EXPORT_ENABLED</code></td>
+<td><code>MANAGEMENT_TRACING_ENABLED</code></td>
 </tr>
 <tr>
 <td><code>management.tracing.sampling.probability</code> <em>number</em></td>
@@ -1551,18 +1523,18 @@ core concepts.</p>
 <td><code>MANAGEMENT_TRACING_GRPC_ENABLED</code></td>
 </tr>
 <tr>
-<td><code>management.opentelemetry.tracing.export.otlp.compression</code> <em>string</em></td>
+<td><code>management.otlp.tracing.compression</code> <em>string</em></td>
 <td>Method used to compress the payload. Options: "gzip", "none"</td>
 <td><code>"none"</code></td>
 <td><code>"gzip"</code></td>
-<td><code>MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_COMPRESSION</code></td>
+<td><code>MANAGEMENT_OTLP_TRACING_COMPRESSION</code></td>
 </tr>
 <tr>
-<td><code>management.opentelemetry.tracing.export.otlp.timeout</code> <em>string</em></td>
+<td><code>management.otlp.tracing.timeout</code> <em>string</em></td>
 <td>Call timeout for the OTel Collector to process an exported batch of data. This timeout spans the entire call.</td>
 <td><code>"10s"</code></td>
 <td><code>"20s"</code></td>
-<td><code>MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_TIMEOUT</code></td>
+<td><code>MANAGEMENT_OTLP_TRACING_TIMEOUT</code></td>
 </tr>
 <tr>
 <td><code>spring.application.name</code> <em>string</em></td>
@@ -1633,10 +1605,11 @@ core concepts.</p>
 <span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
-<span class="normal">44</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">server.servlet.context-path</span><span class="o">=</span><span class="s">/api</span>
+<span class="normal">44</span>
+<span class="normal">45</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">server.servlet.context-path</span><span class="o">=</span><span class="s">/api</span>
 <span class="na">server.port</span><span class="o">=</span><span class="s">8080</span>
 <span class="na">server.max-http-request-header-size</span><span class="o">=</span><span class="s">8192</span>
-<span class="na">spring.web.error.whitelabel.enabled</span><span class="o">=</span><span class="s">false</span>
+<span class="na">server.error.whitelabel.enabled</span><span class="o">=</span><span class="s">false</span>
 
 <span class="na">server.tomcat.basedir</span><span class="o">=</span><span class="s">${java.io.tmpdir}/tomcat</span>
 
@@ -1662,17 +1635,18 @@ core concepts.</p>
 <span class="na">management.endpoint.health.show-components</span><span class="o">=</span><span class="s">always</span>
 <span class="c1"># Metrics</span>
 <span class="na">management.endpoints.web.path-mapping.prometheus</span><span class="o">=</span><span class="s">metrics/prometheus</span>
+<span class="na">management.metrics.web.server.request.autotime.enabled</span><span class="o">=</span><span class="s">true</span>
 <span class="na">management.endpoint.prometheus.access</span><span class="o">=</span><span class="s">read-only</span>
 <span class="na">management.endpoint.metrics.access</span><span class="o">=</span><span class="s">read-only</span>
 <span class="na">management.endpoint.availableEndpoints.access</span><span class="o">=</span><span class="s">read-only</span>
 
 
-<span class="na">management.tracing.export.enabled</span><span class="o">=</span><span class="s">true</span>
+<span class="na">management.tracing.enabled</span><span class="o">=</span><span class="s">true</span>
 <span class="na">management.tracing.propagation.type</span><span class="o">=</span><span class="s">b3,w3c</span>
 <span class="na">management.tracing.sampling.probability</span><span class="o">=</span><span class="s">1.0</span>
-<span class="na">management.opentelemetry.tracing.export.otlp.endpoint</span><span class="o">=</span><span class="s">http://grafana-agent-traces.monitoring:4317</span>
-<span class="na">management.opentelemetry.tracing.export.otlp.compression</span><span class="o">=</span><span class="s">none</span>
-<span class="na">management.opentelemetry.tracing.export.otlp.timeout</span><span class="o">=</span><span class="s">10s</span>
+<span class="na">management.otlp.tracing.endpoint</span><span class="o">=</span><span class="s">http://grafana-agent-traces.monitoring:4317</span>
+<span class="na">management.otlp.tracing.compression</span><span class="o">=</span><span class="s">none</span>
+<span class="na">management.otlp.tracing.timeout</span><span class="o">=</span><span class="s">10s</span>
 <span class="na">management.tracing.grpc.enabled</span><span class="o">=</span><span class="s">true</span>
 
 
@@ -1753,7 +1727,7 @@ or <a href="https://javadoc.io/doc/org.springframework/spring-web/latest/org/spr
 <span class="kn">import</span><span class="w"> </span><span class="nn">input</span>
 
 <span class="c1"># decode the token</span>
-<span class="n">token</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;payload&quot;</span><span class="p">:</span> <span class="n">payload</span><span class="p">}</span> <span class="p">{</span>
+<span class="n">token</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"payload"</span><span class="p">:</span> <span class="n">payload</span><span class="p">}</span> <span class="p">{</span>
   <span class="ow">not</span> <span class="nb">input</span><span class="o">.</span><span class="n">jwt</span> <span class="o">=</span> <span class="n">null</span>
   <span class="n">io</span><span class="o">.</span><span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">jwt</span><span class="p">,</span> <span class="p">[</span><span class="n">_</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">_</span><span class="p">])</span>
 <span class="p">}</span>
@@ -1766,7 +1740,7 @@ or <a href="https://javadoc.io/doc/org.springframework/spring-web/latest/org/spr
 <span class="p">}</span>
 
 <span class="n">admin</span> <span class="p">{</span>
-  <span class="n">token</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">admin</span> <span class="o">=</span> <span class="s2">&quot;yes&quot;</span>
+  <span class="n">token</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">admin</span> <span class="o">=</span> <span class="s2">"yes"</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 </div>
@@ -1912,8 +1886,8 @@ They are forwarded as parsed by the framework.</p>
 <span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># each policy lies in a package that is referenced in the configuration of the OpaBundle</span>
 <span class="n">package</span> <span class="n">example</span>
 
-<span class="c1"># decode the JWT as new variable &#39;token&#39;</span>
-<span class="n">token</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;payload&quot;</span><span class="p">:</span> <span class="n">payload</span><span class="p">}</span> <span class="p">{</span>
+<span class="c1"># decode the JWT as new variable 'token'</span>
+<span class="n">token</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"payload"</span><span class="p">:</span> <span class="n">payload</span><span class="p">}</span> <span class="p">{</span>
     <span class="ow">not</span> <span class="nb">input</span><span class="o">.</span><span class="n">jwt</span> <span class="o">==</span> <span class="n">null</span>
     <span class="n">io</span><span class="o">.</span><span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">jwt</span><span class="p">,</span> <span class="p">[</span><span class="n">_</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">_</span><span class="p">])</span>
 <span class="p">}</span>
@@ -1923,24 +1897,24 @@ They are forwarded as parsed by the framework.</p>
 
 <span class="c1"># the allow property is required for authorization</span>
 <span class="n">allow</span> <span class="p">{</span>
-    <span class="c1"># allow if path match &#39;/contracts/:anyid&#39; </span>
-    <span class="nb">input</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;contracts&quot;</span><span class="p">,</span> <span class="n">_</span><span class="p">]</span>
+    <span class="c1"># allow if path match '/contracts/:anyid' </span>
+    <span class="nb">input</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"contracts"</span><span class="p">,</span> <span class="n">_</span><span class="p">]</span>
 
-    <span class="c1"># allow if request method &#39;GET&#39; is used</span>
-    <span class="nb">input</span><span class="o">.</span><span class="n">httpMethod</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span>
+    <span class="c1"># allow if request method 'GET' is used</span>
+    <span class="nb">input</span><span class="o">.</span><span class="n">httpMethod</span> <span class="o">==</span> <span class="s2">"GET"</span>
 
-    <span class="c1"># allow if &#39;claim&#39; exists in the JWT payload</span>
+    <span class="c1"># allow if 'claim' exists in the JWT payload</span>
     <span class="n">token</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">claim</span>
 
-    <span class="c1"># allow if a request header &#39;HttpRequestHeaderName&#39; has a certain value </span>
-    <span class="nb">input</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;httprequestheadername&quot;</span><span class="p">][</span><span class="n">_</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;certain-value&quot;</span>
+    <span class="c1"># allow if a request header 'HttpRequestHeaderName' has a certain value </span>
+    <span class="nb">input</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"httprequestheadername"</span><span class="p">][</span><span class="n">_</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"certain-value"</span>
 <span class="p">}</span>
 
 <span class="c1"># set some example constraints</span>
 <span class="c1"># constraints are always service dependent and the structure, if any, is defined in each service</span>
 <span class="n">constraint1</span> <span class="o">:=</span> <span class="n">true</span>                <span class="c1"># always true</span>
-<span class="n">constraint2</span> <span class="o">:=</span> <span class="p">[</span> <span class="s2">&quot;v2.1&quot;</span><span class="p">,</span> <span class="s2">&quot;v2.2&quot;</span> <span class="p">]</span>  <span class="c1"># always an array of &quot;v2.1&quot; and &quot;v2.2&quot;</span>
-<span class="n">constraint3</span><span class="p">[</span><span class="n">token</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">sub</span><span class="p">]</span>     <span class="c1"># always a set that contains the &#39;sub&#39; claim from the token</span>
+<span class="n">constraint2</span> <span class="o">:=</span> <span class="p">[</span> <span class="s2">"v2.1"</span><span class="p">,</span> <span class="s2">"v2.2"</span> <span class="p">]</span>  <span class="c1"># always an array of "v2.1" and "v2.2"</span>
+<span class="n">constraint3</span><span class="p">[</span><span class="n">token</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">sub</span><span class="p">]</span>     <span class="c1"># always a set that contains the 'sub' claim from the token</span>
                                    <span class="c1"># or is empty if no token is present</span>
 </code></pre></div></td></tr></table></div>
 </div>
@@ -1953,11 +1927,11 @@ They are forwarded as parsed by the framework.</p>
 <span class="normal">6</span>
 <span class="normal">7</span>
 <span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;result&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;allow&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;constraint1&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;constraint2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;v2.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;v2.2&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;constraint3&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;my-sub&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"allow"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"constraint1"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"constraint2"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"v2.1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"v2.2"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"constraint3"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"my-sub"</span><span class="p">]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -1976,9 +1950,9 @@ that support SDA Platform features like:</p>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@FeignClient</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;partnerOds&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;${partnerOds.baseUrl}&quot;</span><span class="p">)</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@FeignClient</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"partnerOds"</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"${partnerOds.baseUrl}"</span><span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">OtherServiceClient</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&quot;/partners&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/partners"</span><span class="p">)</span>
 <span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Partner</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getPartners</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -2011,12 +1985,12 @@ adding a configuration:
 <span class="normal">7</span>
 <span class="normal">8</span>
 <span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@FeignClient</span><span class="p">(</span>
-<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;partnerOds&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;${partnerOds.baseUrl}&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"partnerOds"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"${partnerOds.baseUrl}"</span><span class="p">,</span>
 <span class="w">  </span><span class="n">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">AuthenticationPassThroughClientConfiguration</span><span class="p">.</span><span class="na">class</span><span class="p">}</span>
 <span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">OtherServiceClient</span><span class="w"> </span><span class="p">{</span><span class="w"> </span>
-<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&quot;/partners&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/partners"</span><span class="p">)</span>
 <span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Partner</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getPartners</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div></p>
@@ -2034,12 +2008,12 @@ the client request.</p>
 <span class="normal">7</span>
 <span class="normal">8</span>
 <span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@FeignClient</span><span class="p">(</span>
-<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;partnerOds&quot;</span><span class="p">,</span><span class="w"> </span>
-<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;${partnerOds.baseUrl}&quot;</span><span class="p">,</span><span class="w"> </span>
+<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"partnerOds"</span><span class="p">,</span><span class="w"> </span>
+<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"${partnerOds.baseUrl}"</span><span class="p">,</span><span class="w"> </span>
 <span class="w">  </span><span class="n">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">SdaTraceTokenClientConfiguration</span><span class="p">.</span><span class="na">class</span><span class="p">}</span>
 <span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">OtherServiceClient</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&quot;/partners&quot;</span><span class="p">)</span><span class="w"> </span>
+<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/partners"</span><span class="p">)</span><span class="w"> </span>
 <span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Partner</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getPartners</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -2073,18 +2047,18 @@ the <code>feign.jaxrs.JakartaContract.class</code> to configurations.</p>
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Path</span><span class="p">(</span><span class="s">&quot;customers&quot;</span><span class="p">)</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Path</span><span class="p">(</span><span class="s">"customers"</span><span class="p">)</span>
 <span class="nd">@FeignClient</span><span class="p">(</span>
-<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;customerService&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;${customer.api.base.url}&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"customerService"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"${customer.api.base.url}"</span><span class="p">,</span>
 <span class="w">    </span><span class="n">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">OidcClientRequestConfiguration</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">feign</span><span class="p">.</span><span class="na">jaxrs</span><span class="p">.</span><span class="na">JakartaContract</span><span class="p">.</span><span class="na">class</span><span class="p">})</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">CustomerServiceApi</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">  </span><span class="nd">@POST</span>
-<span class="w">  </span><span class="nd">@Path</span><span class="p">(</span><span class="s">&quot;/{customerId}/contracts&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nd">@Path</span><span class="p">(</span><span class="s">"/{customerId}/contracts"</span><span class="p">)</span>
 <span class="w">  </span><span class="nd">@Consumes</span><span class="p">(</span><span class="n">APPLICATION_JSON</span><span class="p">)</span>
 <span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">addContract</span><span class="p">(</span>
-<span class="w">      </span><span class="nd">@PathParam</span><span class="p">(</span><span class="s">&quot;customerId&quot;</span><span class="p">)</span><span class="w"> </span><span class="nd">@NotBlank</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">customerId</span><span class="p">,</span>
+<span class="w">      </span><span class="nd">@PathParam</span><span class="p">(</span><span class="s">"customerId"</span><span class="p">)</span><span class="w"> </span><span class="nd">@NotBlank</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">customerId</span><span class="p">,</span>
 <span class="w">      </span><span class="n">Contract</span><span class="w"> </span><span class="n">contract</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -2098,8 +2072,8 @@ without the need to configure each individually.</p>
 <span class="normal">5</span>
 <span class="normal">6</span>
 <span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@PlatformClient</span><span class="p">(</span>
-<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;customerService&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;${customer.api.base.url}&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"customerService"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"${customer.api.base.url}"</span><span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">CustomerServiceApi</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">  </span><span class="c1">// ...</span>
@@ -2120,9 +2094,9 @@ exception handler is per default provided to every <code>@Controller</code>.</p>
 <span class="normal">3</span>
 <span class="normal">4</span>
 <span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>@ApiResponse(
-    responseCode = &quot;422&quot;,
+    responseCode = "422",
     description =
-        &quot;The request could not be processed due to invalid parameters. Details are provided in the error response.&quot;,
+        "The request could not be processed due to invalid parameters. Details are provided in the error response.",
     content = @Content(schema = @Schema(implementation = ApiError.class)))
 </code></pre></div></td></tr></table></div>
 <h4 id="throwing-apiexception">Throwing ApiException<a class="headerlink" href="#throwing-apiexception" title="Permanent link">&para;</a></h4>
@@ -2136,8 +2110,8 @@ code and the nested <code>ApiError</code>.</p>
 <span class="normal">5</span>
 <span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>    throw ApiException.builder()
       .httpCode(422)
-      .title(&quot;Invalid input&quot;)
-      .detail(&quot;name&quot;, &quot;name was not null&quot;, &quot;NOT_NULL&quot;)
+      .title("Invalid input")
+      .detail("name", "name was not null", "NOT_NULL")
       .cause(e)
       .build();
 </code></pre></div></td></tr></table></div>
@@ -2152,12 +2126,12 @@ code and the nested <code>ApiError</code>.</p>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Invalid input&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;invalidParams&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Invalid input"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"invalidParams"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;name&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;name was not null&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;errorCode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NOT_NULL&quot;</span>
+<span class="w">      </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"name was not null"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"errorCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NOT_NULL"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -2171,7 +2145,7 @@ for this is the <code>/health</code> endpoint which provides information about t
 <div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Endpoint</span><span class="p">(</span><span class="n">id</span><span class="o">=</span><span class="s">&quot;custom&quot;</span><span class="p">)</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@Endpoint</span><span class="p">(</span><span class="n">id</span><span class="o">=</span><span class="s">"custom"</span><span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CustomActuatorEndpoint</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="p">...</span>
 <span class="p">}</span>
@@ -2252,12 +2226,12 @@ be serialized with milliseconds, it must be annotated with
 <code>@com.fasterxml.jackson.databind.annotation.JsonSerialize(using = Iso8601Serializer.WithMillis.class)</code>
 . If a specific field should be serialized with nanoseconds, it must be annotated with
 <code>@com.fasterxml.jackson.databind.annotation.JsonSerialize(using = Iso8601Serializer.WithNanos.class)</code></p>
-<p>The standard SDA <code>tools.jackson.databind.ObjectMapper</code> is configured as <code>tools.jackson.databind.json.JsonMapper</code>.</p>
 <p><strong>Differences to the known <a href="https://github.com/SDA-SE/sda-dropwizard-commons/tree/main/sda-commons-server-jackson">SDA Dropwizard Commons configuration</a></strong>
 - <code>java.time.ZonedDateTime</code> fields are serialized with seconds by default.
   There is no other global configuration for <strong>java.time.ZonedDateTime</strong> serialization available.
 - <strong>Fewer modules are activated for foreign frameworks</strong>. Compared to SDA Dropwizard Commons,
   <strong>GuavaExtrasModule, JodaModule, and CaffeineModule</strong> are not registered anymore.
+- No documented customization of the global <strong>com.fasterxml.jackson.databind.ObjectMapper</strong> is available right now.
 - Support for <strong>HAL Links and embedding linked resources</strong> is not implemented.
 - Support for <strong>YAML</strong> is not implemented.
 - There is <strong>no support for field filters</strong>.
@@ -2572,7 +2546,7 @@ OpenTelemetry for tools to collect and send telemetry data to the reporter/colle
 <li>The service name is derived from <code>spring.application.name</code></li>
 <li>Generate and report OTLP traces via HTTP or gRPC. By default, it sends them to a OTLP compatible
   collector (e.g. Jaeger) on localhost (http port 4317, gRPC port 4318). Configure the location of
-  the service using <code>management.opentelemetry.tracing.export.otlp.endpoint</code>.</li>
+  the service using <code>management.otlp.tracing.endpoint</code>.</li>
 <li>See <a href="#configuration">above</a> for more common options.</li>
 <li>You can check all the possible values on <a href="https://docs.spring.io/spring-boot/api/java/org/springframework/boot/actuate/autoconfigure/tracing/otlp/OtlpTracingProperties.html">OtlpTracingProperties</a>
   and <a href="https://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/actuate/autoconfigure/tracing/TracingProperties.html">TracingProperties</a></li>
@@ -2657,11 +2631,11 @@ continue here:</p>
 <span class="normal">6</span>
 <span class="normal">7</span>
 <span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@PlatformClient</span><span class="p">(</span>
-<span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;name&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;http://your-api-url&quot;</span>
+<span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"name"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"http://your-api-url"</span>
 <span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">ClientWithMetadataConfiguration</span><span class="w"> </span><span class="p">{</span>
-<span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&quot;/metadata-hello&quot;</span><span class="p">)</span>
+<span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/metadata-hello"</span><span class="p">)</span>
 <span class="w">  </span><span class="n">Object</span><span class="w"> </span><span class="nf">getSomething</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div></li>
@@ -2678,12 +2652,12 @@ continue here:</p>
 <span class="normal">7</span>
 <span class="normal">8</span>
 <span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@FeignClient</span><span class="p">(</span>
-<span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;name&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;http://your-api-url&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"name"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"http://your-api-url"</span><span class="p">,</span>
 <span class="w">  </span><span class="n">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MetadataContextClientConfiguration</span><span class="p">.</span><span class="na">class</span><span class="w"> </span><span class="p">}</span>
 <span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">ClientWithMetadataConfiguration</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&quot;/metadata-hello&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/metadata-hello"</span><span class="p">)</span>
 <span class="w">  </span><span class="n">Object</span><span class="w"> </span><span class="nf">getSomething</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -2796,10 +2770,10 @@ be automatically transferred to the new threads, if <code>@Async</code> is used.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../search/main.js"></script>
       

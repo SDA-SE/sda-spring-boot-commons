@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -632,34 +632,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="migration-6-to-7/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Migrate to v7
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -753,9 +725,10 @@
 <p>A set of libraries to bootstrap Spring Boot services easily that follow the patterns and
 specifications promoted by the SDA SE.</p>
 <div class="admonition info">
-<p class="admonition-title">Spring Boot 4</p>
-<p>🥳 Upgrade to Spring Boot 4 is released with <a href="https://github.com/SDA-SE/sda-spring-boot-commons/releases/tag/7.0.0">version 7.0.0</a>. 🥳</p>
-<p>Please follow <a href="migration-6-to-7/">the migration guide</a> to upgrade.</p>
+<p class="admonition-title">Spring Boot 3</p>
+<p>🥳 Upgrade to Spring Boot 3 is released with
+<a href="https://github.com/SDA-SE/sda-spring-boot-commons/releases/tag/3.0.0">version 3.0.0</a>. 🥳</p>
+<p>Please follow <a href="migration-2-to-3/">the migration guide</a> to upgrade.</p>
 </div>
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <table>
@@ -809,21 +782,21 @@ management to align transitive dependencies with the provided Spring versions.</
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">project</span><span class="o">.</span><span class="na">ext</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="n">sdaSpringCommonsVersions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;7.0.0&#39;</span>
+<span class="w">  </span><span class="n">sdaSpringCommonsVersions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0.11.0'</span>
 <span class="o">}</span>
 <span class="n">dependencies</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">&quot;org.sdase.commons.spring.boot:sda-commons-dependencies:$sdaSpringCommonsVersions&quot;</span><span class="o">)</span>
-<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">&quot;org.sdase.commons.spring.boot:sda-commons-bom:$sdaSpringCommonsVersions&quot;</span><span class="o">)</span>
+<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">"org.sdase.commons.spring.boot:sda-commons-dependencies:$sdaSpringCommonsVersions"</span><span class="o">)</span>
+<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="n">enforcedPlatform</span><span class="o">(</span><span class="s2">"org.sdase.commons.spring.boot:sda-commons-bom:$sdaSpringCommonsVersions"</span><span class="o">)</span>
 
-<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="s1">&#39;org.sdase.commons.spring.boot:sda-commons-starter-web&#39;</span>
+<span class="w">  </span><span class="n">implementation</span><span class="w"> </span><span class="s1">'org.sdase.commons.spring.boot:sda-commons-starter-web'</span>
 
-<span class="w">  </span><span class="n">testImplementation</span><span class="w"> </span><span class="s2">&quot;org.sdase.commons.spring.boot:sda-commons-web-testing&quot;</span>
+<span class="w">  </span><span class="n">testImplementation</span><span class="w"> </span><span class="s2">"org.sdase.commons.spring.boot:sda-commons-web-testing"</span>
 <span class="o">}</span>
 </code></pre></div></td></tr></table></div>
 <p>With gradle 9 it will be mandatory to define a launcher to run your tests with gradle. SDA Spring Boot Commons uses junit. That's why it is recommended adding the following dependency to your defined dependencies:
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>testRuntimeOnly &#39;org.junit.platform:junit-platform-launcher&#39;
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 </code></pre></div></td></tr></table></div></p>
-<p>Artifacts of SDA Spring Boot Commons are available <a href="https://central.sonatype.com/namespace/org.sdase.commons.spring.boot">at Maven Central</a>
+<p>Artifacts of SDA Spring Boot Commons are available <a href="https://search.maven.org/search?q=g:org.sdase.commons.spring.boot">at Maven Central</a>
 since release <a href="https://github.com/SDA-SE/sda-spring-boot-commons/releases/tag/0.11.2">0.11.2</a>.</p>
 <h3 id="static-directories">Static directories<a class="headerlink" href="#static-directories" title="Permanent link">&para;</a></h3>
 <p>Since Spring Boot runs in an embedded Tomcat server, it needs some tmp directories to support the container run in a readonly file system.
@@ -835,8 +808,8 @@ so jib will use the root folder to create the sub folders, e.g:</p>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>jib {
-  from.image = &#39;gcr.io/distroless/java21-debian12:nonroot&#39;
-  container.workingDirectory=&#39;/&#39;
+  from.image = 'gcr.io/distroless/java17-debian12:nonroot'
+  container.workingDirectory='/'
 }
 </code></pre></div></td></tr></table></div>
 <p>When the container's image is generated with <code>gradlew jibDockerBuild</code>, these folders will be copied to the container.
@@ -916,10 +889,10 @@ In case you need the tmp folder to be writable, you can mount a volume in your c
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.footer", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.footer", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="search/main.js"></script>
       
